@@ -82,6 +82,11 @@ function getPrimaryId(person) {
         return null;
 }
 
+function getCsrfToken() {
+    var meta = document.querySelector('meta[name="anti-csrftoken-a2z"]');
+    return meta ? meta.content : "true";
+}
+
 function getSecondaryId(person) {
     var primary = getPrimaryId(person);
     if (!primary) return null;
@@ -123,7 +128,7 @@ async function sendManufacturer(person) {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "anti-csrftoken-a2z-request": "true"
+            "anti-csrftoken-a2z": getCsrfToken()
         },
         body: JSON.stringify({
             "contributor":
@@ -146,7 +151,7 @@ async function sendManufacturer(person) {
             ]
         })
     });
-    return { pushed: result.ok };
+    return { pushed: result.ok, status: result.status };
 }
 
 async function sendResponsiblePerson(person) {
@@ -171,7 +176,7 @@ async function sendResponsiblePerson(person) {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "anti-csrftoken-a2z-request": "true"
+            "anti-csrftoken-a2z": getCsrfToken()
         },
         body: JSON.stringify({
             "contributor":
@@ -194,5 +199,5 @@ async function sendResponsiblePerson(person) {
             ]
         })
     });
-    return { pushed: result.ok };
+    return { pushed: result.ok, status: result.status };
 }
