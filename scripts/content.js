@@ -326,6 +326,7 @@ async function submitToAmazon(e) {
         person.Status = 4;
         await pushToStorage(localData);
     } else {
-        showMessage("Unable to push to Seller Central. Please, reload");
+        var statusInfo = response && response.status ? ` (HTTP ${response.status})` : "";
+        showMessage(`Unable to push to Seller Central${statusInfo}. Please, reload`);
     }
 }
